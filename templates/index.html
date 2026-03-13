@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Content Recommendation</title>
+</head>
+<body>
+
+    <h1>Search Recommendations by Category</h1>
+
+    <form method="POST" action="/search">
+        <input type="text" name="category" placeholder="Enter category" required>
+        <button type="submit">Search</button>
+    </form>
+
+    <br><br>
+
+    <h2>Add New Content</h2>
+
+    <form method="POST" action="/add">
+        <input type="text" name="title" placeholder="Title" required><br><br>
+        <input type="text" name="category" placeholder="Category" required><br><br>
+        <input type="text" name="description" placeholder="Description" required><br><br>
+        <button type="submit">Add Content</button>
+    </form>
+
+    <br><br>
+
+    {% if results is not none %}
+        <h2>Search Results:</h2>
+
+        {% if results %}
+            {% for item in results %}
+                <p>
+                    <strong>{{ item.title }}</strong><br>
+                    Category: {{ item.category }}<br>
+                    Description: {{ item.description }}
+                </p>
+                <hr>
+            {% endfor %}
+        {% else %}
+            <p>No results found.</p>
+        {% endif %}
+
+    {% endif %}
+
+</body>
+</html>

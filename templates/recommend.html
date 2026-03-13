@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recommendations</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background-color: #f4f6f9; }
+        .card { background: white; padding: 15px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h3 { color: #2c3e50; }
+        .category { color: #007bff; font-weight: bold; }
+        a { text-decoration: none; color: white; background: #28a745; padding: 8px 12px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <h2>Recommended Content</h2>
+
+    {% if recommendations %}
+        {% for item in recommendations %}
+            <div class="card">
+                <h3>{{ item[1] }}</h3>
+                <p class="category">Category: {{ item[2] }}</p>
+                <p>{{ item[3] }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No recommendations found.</p>
+    {% endif %}
+
+    <a href="/">Go Back</a>
+
+</body>
+</html>

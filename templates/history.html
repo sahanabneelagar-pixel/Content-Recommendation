@@ -1,0 +1,8 @@
+
+<h2>Your Search History</h2>
+<ul>
+{% for item in history %}
+<li>{{ item.search_query }}</li>
+{% endfor %}
+</ul>
+<a href="/">Back</a>

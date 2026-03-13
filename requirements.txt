@@ -1,0 +1,6 @@
+
+flask
+flask-mysqldb
+pandas
+scikit-learn
+werkzeug
